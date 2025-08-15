@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Landing Page</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <header>
+        <h2>Welcome, <span th:text="${username}">User</span>!</h2>
+        <p th:if="${isAdmin}" style="color: #28a745; font-weight: bold;">Administrator Access</p>
+        <p th:unless="${isAdmin}" style="color: #007bff;">User Access</p>
+        <nav>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div th:if="${isAdmin}">
+            <h3>Admin Dashboard</h3>
+            <ul>
+                <li>Manage Users</li>
+                <li>System Settings</li>
+                <li>View Reports</li>
+                <li>Database Console: <a href="/h2-console" target="_blank">H2 Console</a></li>
+            </ul>
+        </div>
+        <div th:unless="${isAdmin}">
+            <h3>User Dashboard</h3>
+            <ul>
+                <li>View Profile</li>
+                <li>Update Settings</li>
+                <li>Access Resources</li>
+            </ul>
+        </div>
+    </main>
+    <footer>© 2025 Secure App</footer>
+</div>
+</body>
+</html>
+

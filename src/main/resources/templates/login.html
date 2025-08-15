@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <header>
+        <h2>Login</h2>
+    </header>
+    <main>
+        <form action="/login" method="post" id="loginForm">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required minlength="3" maxlength="50">
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required minlength="6" maxlength="100">
+            </div>
+            <div>
+                <button type="submit">Login</button>
+            </div>
+            <div id="error-message" style="color:red;">
+                <th:block th:if="${errorMsg}">
+                    <span th:text="${errorMsg}"></span>
+                </th:block>
+                <th:block th:if="${param.error}">
+                    Invalid username or password.
+                </th:block>
+            </div>
+        </form>
+    </main>
+    <footer>© 2025 Secure App</footer>
+</div>
+</body>
+</html>
